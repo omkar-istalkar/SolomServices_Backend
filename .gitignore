@@ -5,6 +5,7 @@ target/
 !**/src/test/**/target/
 
 ### STS ###
+.metadata/
 .apt_generated
 .classpath
 .factorypath
@@ -12,6 +13,8 @@ target/
 .settings
 .springBeans
 .sts4-cache
+.recommenders/
+RemoteSystemsTempFiles/
 
 ### IntelliJ IDEA ###
 .idea
@@ -31,3 +34,12 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Environment-specific configuration ###
+.env
+.env.*
+!.env.example
+!.env.*.example
+application-*.properties
+application-*.yml
+application-*.yaml
