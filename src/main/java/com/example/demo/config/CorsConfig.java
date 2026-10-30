@@ -21,7 +21,8 @@ public class CorsConfig {
                                 "http://localhost:5173",
                                 "http://localhost:3000",
                                 "https://my-auth-service-two.vercel.app",
-                                "https://fabulous-mammal-rarity.ngrok-free.dev"
+                                "https://fabulous-mammal-rarity.ngrok-free.dev",
+                                "https://solom.dpdns.org/"
                         )
                         .allowedMethods(
                                 "GET",
