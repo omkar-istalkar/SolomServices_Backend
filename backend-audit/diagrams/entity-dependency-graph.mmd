@@ -1,0 +1,19 @@
+graph TD
+    classDef mandatory fill:#f96,stroke:#333,stroke-width:2px;
+    classDef optional fill:#bbf,stroke:#333,stroke-width:1px;
+    classDef unused fill:#ddd,stroke:#999,stroke-dasharray: 5 5;
+
+    OrganizationDetails[OrganizationDetails Table]:::optional
+    Roles[Roles Table]:::optional
+    Users[Users Table]:::mandatory
+    Projects[Projects Table]:::mandatory
+    ApiKeys[api_keys Table]:::mandatory
+    UserProjectMapping[UserProjectMapping Table]:::unused
+
+    Users -.->|org_id Nullable FK| OrganizationDetails
+    Users -.->|role_id Nullable FK| Roles
+    Roles -.->|updated_by Nullable FK| Users
+    Projects -->|user_id NOT NULL FK| Users
+    ApiKeys -->|project_id NOT NULL FK| Projects
+    UserProjectMapping -.->|user_id NOT NULL FK - Dead Code| Users
+    UserProjectMapping -.->|project_id NOT NULL FK - Dead Code| Projects

@@ -1,0 +1,49 @@
+sequenceDiagram
+    autonumber
+    actor Client as HTTP Client (React/SPA)
+    participant Cors as CorsFilter
+    participant JwtFilter as JwtAuthenticationFilter
+    participant JwtSvc as JwtService
+    participant SecCtx as SecurityContextHolder
+    participant SecManager as FilterSecurityInterceptor
+    participant Dispatcher as DispatcherServlet
+    participant Controller as ProjectController
+    participant Service as projectService
+    participant Repo as ProjectsRepository
+    participant DB as MySQL Database
+
+    Client->>Cors: HTTP Request (Method, Path, Headers)
+    Note over Cors: Validates Origin against Whitelist
+    Cors->>JwtFilter: doFilterInternal()
+
+    alt Authorization Header missing or not Bearer
+        JwtFilter->>SecManager: Pass without authentication
+    else Bearer Token provided
+        JwtFilter->>JwtSvc: validateToken(token)
+        alt Token valid
+            JwtSvc-->>JwtFilter: Claims Payload
+            Note over JwtFilter: Extract userId & role claim
+            JwtFilter->>SecCtx: setAuthentication(UsernamePasswordAuthenticationToken)
+        else Token invalid or expired
+            Note over JwtFilter: Catches exception; logs to stdout
+        end
+        JwtFilter->>SecManager: Pass to security interceptor
+    end
+
+    SecManager->>SecManager: Evaluate Route Access Rules
+    alt Whitelisted (/api/users/*, /, OPTIONS)
+        SecManager->>Dispatcher: Allow Request
+    else Authenticated
+        SecManager->>Dispatcher: Allow Request
+    else Unauthenticated on Protected Route
+        SecManager-->>Client: HTTP 403 Forbidden / 401 Unauthorized
+    end
+
+    Dispatcher->>Controller: Route to matching controller method
+    Controller->>Service: Execute business logic with Principal
+    Service->>Repo: Query via JPA method
+    Repo->>DB: Execute SQL query via JDBC
+    DB-->>Repo: SQL ResultSet
+    Repo-->>Service: Managed Entity / Collection
+    Service-->>Controller: DTO / Entity / Map response
+    Controller-->>Client: HTTP 200/201 JSON / String response

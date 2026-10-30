@@ -1,0 +1,71 @@
+erDiagram
+    OrganizationDetails ||--o{ Users : "associates"
+    Roles ||--o{ Users : "assigned to"
+    Users ||--o{ Roles : "updated by"
+    Users ||--o{ Projects : "owns"
+    Projects ||--o{ ApiKeys : "contains"
+    Users ||--o{ UserProjectMapping : "member"
+    Projects ||--o{ UserProjectMapping : "assigned"
+
+    OrganizationDetails {
+        bigint id PK "GenerationType.IDENTITY"
+        varchar org_name "Organization name"
+        varchar address "Office address"
+        varchar phone_number "Contact number"
+        bit is_active "Active status"
+        date created_at "Creation timestamp"
+    }
+
+    Roles {
+        bigint id PK "GenerationType.IDENTITY"
+        varchar role_name "USER / ADMIN"
+        varchar description "Role description"
+        bit is_active "Active status"
+        date created_at "Creation date"
+        date updated_at "Update date"
+        bigint updated_by FK "References Users(id)"
+    }
+
+    Users {
+        bigint id PK "GenerationType.IDENTITY"
+        varchar registration_type "INDIVIDUAL / ORGANIZATION"
+        varchar email UK "Unique user email"
+        varchar full_name "User display name"
+        varchar mobile_number "Contact mobile"
+        varchar address "Residential address"
+        varchar password "BCrypt password hash"
+        bigint org_id FK "References OrganizationDetails(id)"
+        bigint role_id FK "References Roles(id)"
+    }
+
+    Projects {
+        bigint id PK "GenerationType.IDENTITY"
+        varchar project_name "Project title"
+        varchar project_description "Detailed scope"
+        bigint user_id FK "References Users(id)"
+        bit status "Project active status"
+        date created_at "Creation date"
+        datetime updated_at "Modification timestamp"
+    }
+
+    ApiKeys {
+        bigint id PK "GenerationType.IDENTITY"
+        varchar api_key UK "Unique client key"
+        varchar api_secret_hash "Secret hash"
+        varchar environment "TEST / LIVE"
+        varchar status "ACTIVE / REVOKED"
+        bigint project_id FK "References Projects(id)"
+        datetime created_at "Creation timestamp"
+        datetime updated_at "Update timestamp"
+        datetime last_used_at "Last invocation timestamp"
+    }
+
+    UserProjectMapping {
+        bigint id PK "GenerationType.IDENTITY"
+        bigint user_id FK "References Users(id)"
+        bigint project_id FK "References Projects(id)"
+        varchar project_role "Team role"
+        bit status "Membership active status"
+        date created_at "Creation date"
+        date updated_at "Update date"
+    }

@@ -1,0 +1,74 @@
+%% Module 1: Identity & Access Management (IAM) ER
+erDiagram
+    OrganizationDetails ||--o{ Users : "associates"
+    Roles ||--o{ Users : "assigned to"
+    Users ||--o{ Roles : "updated by"
+
+    OrganizationDetails {
+        bigint id PK
+        varchar org_name
+        varchar address
+        varchar phone_number
+        bit is_active
+        date created_at
+    }
+    Roles {
+        bigint id PK
+        varchar role_name
+        varchar description
+        bit is_active
+        date created_at
+        date updated_at
+        bigint updated_by FK
+    }
+    Users {
+        bigint id PK
+        varchar registration_type
+        varchar email UK
+        varchar full_name
+        varchar mobile_number
+        varchar address
+        varchar password
+        bigint org_id FK
+        bigint role_id FK
+    }
+
+%% Module 2: Projects & API Keys ER
+erDiagram
+    Users ||--o{ Projects : "owns"
+    Projects ||--o{ ApiKeys : "contains"
+    Users ||--o{ UserProjectMapping : "member"
+    Projects ||--o{ UserProjectMapping : "assigned"
+
+    Users {
+        bigint id PK
+        varchar email UK
+        varchar full_name
+    }
+    Projects {
+        bigint id PK
+        varchar project_name
+        varchar project_description
+        bigint user_id FK
+        bit status
+        date created_at
+        datetime updated_at
+    }
+    ApiKeys {
+        bigint id PK
+        varchar api_key UK
+        varchar api_secret_hash
+        varchar environment
+        varchar status
+        bigint project_id FK
+        datetime created_at
+        datetime updated_at
+        datetime last_used_at
+    }
+    UserProjectMapping {
+        bigint id PK
+        bigint user_id FK
+        bigint project_id FK
+        varchar project_role
+        bit status
+    }

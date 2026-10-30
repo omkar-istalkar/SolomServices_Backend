@@ -1,0 +1,54 @@
+graph TD
+    subgraph Presentation Module
+        UC[UsersController]
+        PC[ProjectController]
+        DC[userDashboardController]
+        AC[ApiKeysController]
+        MC[Main]
+    end
+
+    subgraph Service Module
+        US[UsersService]
+        PS[projectService]
+        DS[userDashboardService]
+        MS[MainService]
+        JS[JwtService]
+    end
+
+    subgraph Persistence Module
+        UR[userRepository]
+        RR[RoleRepository]
+        OR[OrganizationRepository]
+        PR[ProjectsRepository]
+        AR[ApiKeysRepository]
+    end
+
+    subgraph Cross-Cutting Security
+        SC[SecurityConfig]
+        CC[CorsConfig]
+        JF[JwtAuthenticationFilter]
+        DI[DataInitializer]
+    end
+
+    UC --> US
+    PC --> PS
+    DC --> DS
+    MC --> MS
+
+    US --> JS
+    US --> UR
+    US --> RR
+    US --> OR
+
+    PS --> PR
+    PS --> UR
+
+    DS --> PR
+    DS --> UR
+    DS --> AR
+
+    DI --> RR
+    DI --> UR
+
+    SC --> JF
+    JF --> JS
