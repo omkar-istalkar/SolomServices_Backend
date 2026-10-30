@@ -1,6 +1,5 @@
 HELP.md
 target/
-.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 
@@ -43,3 +42,12 @@ build/
 application-*.properties
 application-*.yml
 application-*.yaml
+
+### Generated audit reports ###
+/backend-audit/
+/backend-audit.zip
+
+### Maven Wrapper ###
+/.mvn/wrapper/
+/mvnw
+/mvnw.cmd
