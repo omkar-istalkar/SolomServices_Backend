@@ -1,0 +1,14 @@
+.git
+.metadata
+.settings
+.classpath
+.project
+.springBeans
+.sts4-cache
+target
+backend-audit
+backend-audit.zip
+.env
+.env.*
+!.env.example
+!.env.*.example

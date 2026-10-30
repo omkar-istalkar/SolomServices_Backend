@@ -51,3 +51,5 @@ application-*.yaml
 /.mvn/wrapper/
 /mvnw
 /mvnw.cmd
+
+/backend/src/main/resources/application.properties
