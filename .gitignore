@@ -2,6 +2,7 @@ HELP.md
 target/
 !**/src/main/**/target/
 !**/src/test/**/target/
+src/main/resources/application.properties
 
 ### STS ###
 .metadata/
@@ -51,5 +52,3 @@ application-*.yaml
 /.mvn/wrapper/
 /mvnw
 /mvnw.cmd
-
-/backend/src/main/resources/application.properties

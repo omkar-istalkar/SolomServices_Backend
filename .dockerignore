@@ -12,3 +12,4 @@ backend-audit.zip
 .env.*
 !.env.example
 !.env.*.example
+src/main/resources/application.properties

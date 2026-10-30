@@ -9,7 +9,11 @@ FROM eclipse-temurin:17-jre
 
 WORKDIR /app
 COPY --from=build /workspace/target/backend-0.0.1-SNAPSHOT.jar app.jar
-ENV PORT=9000
-EXPOSE 9000
+ENV PORT=10000 \
+    SPRING_APPLICATION_NAME=backend \
+    SPRING_JPA_HIBERNATE_DDL_AUTO=update \
+    SPRING_JPA_SHOW_SQL=true \
+    SPRING_JPA_PROPERTIES_HIBERNATE_FORMAT_SQL=true
+EXPOSE 10000
 USER 9001
-ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+ENTRYPOINT ["sh", "-c", "exec java -Dserver.port=${PORT:-10000} -jar /app/app.jar"]
