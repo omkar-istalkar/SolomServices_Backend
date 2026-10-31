@@ -84,6 +84,7 @@ public class SecurityConfig {
                 "http://localhost:3000",
                 "https://my-auth-service-two.vercel.app",
                 "https://fabulous-mammal-rarity.ngrok-free.dev",
+                "http://solom.dpdns.org",
                 "https://solom.dpdns.org"
             )
         );
