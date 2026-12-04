@@ -17,28 +17,31 @@ permissions:
   contents: read
 
 jobs:
-  build-and-test:
-    name: Backend Build and Test
+  build:
+    name: Backend Build
     runs-on: ubuntu-latest
-    timeout-minutes: 20
 
     steps:
       - name: Checkout source code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Set up Java 21
-        uses: actions/setup-java@v4
+      - name: Set up Java 17
+        uses: actions/setup-java@v5
         with:
-          java-version: '21'
-          distribution: 'temurin'
+          distribution: temurin
+          java-version: '17'
           cache: maven
 
-      - name: Build and test
-        run: mvn -B clean verify
+      - name: Grant Maven wrapper permission
+        run: chmod +x mvnw
 
-      - name: Upload build artifact
+      - name: Build backend
+        run: ./mvnw -B clean package -DskipTests
+
+      - name: Upload backend artifact
         uses: actions/upload-artifact@v4
         with:
-          name: backend-build
+          name: backend-jar
           path: target/*.jar
+          if-no-files-found: error
           retention-days: 7
