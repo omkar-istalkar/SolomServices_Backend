@@ -32,11 +32,13 @@ jobs:
           java-version: '17'
           cache: maven
 
-      - name: Grant Maven wrapper permission
-        run: chmod +x mvnw
+      - name: Verify Java and Maven
+        run: |
+          java -version
+          mvn -version
 
       - name: Build backend
-        run: ./mvnw -B clean package -DskipTests
+        run: mvn -B clean package -Dmaven.test.skip=true
 
       - name: Upload backend artifact
         uses: actions/upload-artifact@v4
